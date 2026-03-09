@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Header */
+        
+        header {
+            background: black;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            color: white;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .nav-links a:hover {
+            color: #ff7f50;
+        }
+        /* Language Button */
+        
+        .lang-btn {
+            background: #ff7f50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        /* Hero Image */
+        
+        .package-hero {
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .package-hero img {
+            width: 100%;
+            display: block;
+        }
+        /* Packages */
+        
+        .package-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 20px 50px 20px;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            flex: 1 1 250px;
+            max-width: 300px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card h3 {
+            font-size: 24px;
+            color: #ff7f50;
+            margin-bottom: 15px;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        
+        .card ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+            margin-top: 15px;
+        }
+        
+        .card p {
+            font-size: 14px;
+            color: #555;
+            margin-top: 10px;
+        }
+        /* Book Now Button */
+        
+        .book-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #ff7f50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .book-btn:hover {
+            background: #e06b3d;
+        }
+        /* Responsive */
+        
+        @media(max-width:768px) {
+            .package-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Loving Homes</h1>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="facilities.html">Facilities</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button onclick="toggleLanguage()" class="lang-btn">
+🌐 عربي / English
+</button>
+        </nav>
+    </header>
+
+    <!-- Hero Image -->
+    <div class="package-hero">
+        <img src="/dog-boarding.jpg" alt="Dog Boarding">
+    </div>
+
+    <section>
+        <h2 style="text-align:center;margin-bottom:40px;color:#f8f5f4;">Our Prices & Offers</h2>
+
+        <div class="package-container">
+
+            <!-- Package 1 -->
+            <div class="card">
+                <h3>24 Hour Care</h3>
+                <ul>
+                    <li>Full day supervision</li>
+                    <li>Safe and comfortable stay</li>
+                    <li>Regular feeding schedule</li>
+                    <li>Daily exercise</li>
+                    <li>Health monitoring</li>
+                </ul>
+                <div class="price">$20</div>
+                <p>Perfect for dogs needing care for 24 hours.</p>
+                <a href="contact.html" class="book-btn">احجز الآن / Book Now</a>
+            </div>
+
+            <!-- Package 2 -->
+            <div class="card">
+                <h3>Daily Stay</h3>
+                <ul>
+                    <li>Outdoor playtime</li>
+                    <li>Clean sleeping area</li>
+                    <li>Supervised social play</li>
+                    <li>Basic grooming</li>
+                    <li>Professional care team</li>
+                </ul>
+                <div class="price">$50</div>
+                <p>Ideal for dogs staying one full day.</p>
+                <a href="contact.html" class="book-btn">احجز الآن / Book Now</a>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="card">
+                <h3>Weekly Discount</h3>
+                <ul>
+                    <li>7 days stay package</li>
+                    <li>Free grooming session</li>
+                    <li>Extra activities</li>
+                    <li>Daily photo updates</li>
+                    <li>Priority care</li>
+                </ul>
+                <div class="price">$250</div>
+                <p>Save more with our weekly special offer.</p>
+                <a href="contact.html" class="book-btn">احجز الآن / Book Now</a>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        let fontSize = 16;
+
+        function increaseFont() {
+            fontSize += 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function decreaseFont() {
+            fontSize -= 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function speakText() {
+
+            const speech = new SpeechSynthesisUtterance(document.body.innerText);
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+        function stopSpeech() {
+
+            window.speechSynthesis.cancel();
+
+        }
+    </script>
+    <script>
+        let currentLang = "en"; // اللغة الحالية
+
+        function toggleLanguage() {
+            // تبديل اللغة
+            if (currentLang === "en") {
+                currentLang = "ar";
+                document.documentElement.dir = "rtl"; // اتجاه الكتابة من اليمين لليسار
+            } else {
+                currentLang = "en";
+                document.documentElement.dir = "ltr"; // اتجاه الكتابة من اليسار لليمين
+            }
+
+            translatePage(); // استدعاء الترجمة
+        }
+
+        function translatePage() {
+
+            const translations = {
+
+                en: {
+                    "nav-home": "Home",
+                    "nav-about": "About",
+                    "nav-packages": "Packages",
+                    "nav-facilities": "Facilities",
+                    "nav-contact": "Contact",
+
+                    "packages-title": "Our Prices & Offers",
+
+                    "package1-title": "24 Hour Care",
+                    "package1-text": "Full day supervision, safe and comfortable stay, regular feeding schedule, daily exercise, health monitoring",
+
+                    "package2-title": "Daily Stay",
+                    "package2-text": "Outdoor playtime, clean sleeping area, supervised social play, basic grooming, professional care team",
+
+                    "package3-title": "Weekly Discount",
+                    "package3-text": "7 days stay package, free grooming session, extra activities, daily photo updates, priority care"
+                },
+
+                ar: {
+                    "nav-home": "الرئيسية",
+                    "nav-about": "من نحن",
+                    "nav-packages": "الباقات",
+                    "nav-facilities": "المرافق",
+                    "nav-contact": "اتصل بنا",
+
+                    "packages-title": "أسعارنا وعروضنا",
+
+                    "package1-title": "رعاية 24 ساعة",
+                    "package1-text": "إشراف كامل طوال اليوم، إقامة آمنة ومريحة، جدول تغذية منتظم، تمارين يومية، مراقبة الصحة",
+
+                    "package2-title": "الإقامة اليومية",
+                    "package2-text": "وقت لعب خارجي، منطقة نوم نظيفة، لعب اجتماعي بإشراف، تنظيف أساسي، فريق رعاية محترف",
+
+                    "package3-title": "عرض أسبوعي",
+                    "package3-text": "باقة إقامة 7 أيام، جلسة تنظيف مجانية، أنشطة إضافية، تحديثات يومية بالصور، رعاية أولوية"
+                }
+
+            };
+
+            // تطبيق الترجمة على كل عنصر
+            for (const key in translations[currentLang]) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[currentLang][key];
+                }
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>

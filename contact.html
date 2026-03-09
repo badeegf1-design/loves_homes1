@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Header */
+        
+        header {
+            background: black;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            color: white;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .nav-links a:hover {
+            color: #ff7f50;
+        }
+        /* Language Button */
+        
+        .lang-btn {
+            background: #ff7f50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        /* Contact Section */
+        
+        section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        #contactForm {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+        
+        #contactForm input,
+        #contactForm textarea {
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        #contactForm button {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff7f50;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        #contactForm button:hover {
+            background-color: #e76b3c;
+        }
+        
+        #formMessage {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        #formMessage.error {
+            color: red;
+        }
+        
+        #formMessage.success {
+            color: green;
+        }
+        /* Images Grid */
+        
+        .contact-images {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .contact-images img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .contact-images img:hover {
+            transform: scale(1.05);
+        }
+        
+        @media(max-width:768px) {
+            .contact-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-images img {
+                width: 80%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Loving Homes</h1>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="facilities.html">Facilities</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button onclick="toggleLanguage()" class="lang-btn">
+🌐 عربي / English
+</button>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Contact Us</h2>
+
+        <p class="contact-info">
+            We care deeply about the comfort and happiness of our pet clients. Our goal is to provide a safe and relaxing environment for every dog that visits us.
+        </p>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="phone" placeholder="Your Phone Number" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send</button>
+            <p id="formMessage"></p>
+        </form>
+
+        <!-- Images Grid -->
+        <div class="contact-images">
+            <img src="/dog-hero.jpg" alt="Hero Dog">
+            <img src="/dog-daycare.jpg" alt="Dog Daycare">
+            <img src="/dog-grooming.jpg" alt="Dog Grooming">
+        </div>
+    </section>
+
+    <script>
+        // Form Validation
+        const form = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Validation
+            if (!name || !email || !phone || !message) {
+                formMessage.textContent = "Please fill in all fields!";
+                formMessage.className = "error";
+                return;
+            }
+
+            if (isNaN(phone)) {
+                formMessage.textContent = "Phone number must contain only digits!";
+                formMessage.className = "error";
+                return;
+            }
+
+            // If all good
+            formMessage.textContent = "Your message has been sent successfully!";
+            formMessage.className = "success";
+
+            // Clear form
+            form.reset();
+        });
+    </script>
+    <script>
+        let fontSize = 16;
+
+        function increaseFont() {
+            fontSize += 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function decreaseFont() {
+            fontSize -= 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function speakText() {
+
+            const speech = new SpeechSynthesisUtterance(document.body.innerText);
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+        function stopSpeech() {
+
+            window.speechSynthesis.cancel();
+
+        }
+    </script>
+    <script>
+        let currentLang = "en";
+
+        function toggleLanguage() {
+
+            if (currentLang === "en") {
+                currentLang = "ar";
+                document.documentElement.dir = "rtl";
+            } else {
+                currentLang = "en";
+                document.documentElement.dir = "ltr";
+            }
+
+            translatePage();
+        }
+
+        function translatePage() {
+
+            const translations = {
+
+                en: {
+
+                    "nav-home": "Home",
+                    "nav-about": "About",
+                    "nav-packages": "Packages",
+                    "nav-facilities": "Facilities",
+                    "nav-contact": "Contact",
+
+                    "contact-title": "Contact Us",
+
+                    "name-label": "Name",
+                    "email-label": "Email",
+                    "phone-label": "Phone",
+                    "message-label": "Message",
+
+                    "send-btn": "Send Message"
+
+                },
+
+                ar: {
+
+                    "nav-home": "الرئيسية",
+                    "nav-about": "من نحن",
+                    "nav-packages": "الباقات",
+                    "nav-facilities": "المرافق",
+                    "nav-contact": "اتصل بنا",
+
+                    "contact-title": "اتصل بنا",
+
+                    "name-label": "الاسم",
+                    "email-label": "البريد الإلكتروني",
+                    "phone-label": "الهاتف",
+                    "message-label": "الرسالة",
+
+                    "send-btn": "إرسال"
+
+                }
+
+            };
+
+            for (const key in translations[currentLang]) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[currentLang][key];
+                }
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>

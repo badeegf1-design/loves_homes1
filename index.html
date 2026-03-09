@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Header */
+        
+        header {
+            background: black;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #site-title {
+            color: white;
+            margin: 0;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .nav-links a:hover {
+            color: #ff7f50;
+        }
+        /* Language Button */
+        
+        .lang-btn {
+            background: #ff7f50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        /* Accessibility Bar */
+        
+        .accessibility-tools {
+            text-align: center;
+            background: #eee;
+            padding: 10px;
+        }
+        
+        .accessibility-tools button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            background: black;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .accessibility-tools button:hover {
+            background: #444;
+        }
+        /* Hero */
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f4f4f4;
+        }
+        
+        .hero h2 {
+            font-size: 36px;
+            color: #222;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #555;
+        }
+        /* Services */
+        
+        .services {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .service-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+        
+        .service-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .service-card h3 {
+            color: #ff7f50;
+            margin-top: 15px;
+        }
+        
+        .service-card p {
+            color: #555;
+            margin-top: 10px;
+        }
+        /* Video */
+        
+        .video-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f4f4f4;
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+        /* Footer */
+        
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1 id="site-title">Loving Homes</h1>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" id="nav-home">Home</a></li>
+                <li><a href="about.html" id="nav-about">About</a></li>
+                <li><a href="packages.html" id="nav-packages">Packages</a></li>
+                <li><a href="facilities.html" id="nav-facilities">Facilities</a></li>
+                <li><a href="contact.html" id="nav-contact">Contact</a></li>
+            </ul>
+
+            <button onclick="toggleLanguage()" class="lang-btn">
+🌐 عربي / English
+</button>
+
+        </nav>
+
+    </header>
+
+    <!-- Accessibility Tools -->
+
+    <div class="accessibility-tools">
+
+        <button onclick="increaseFont()">A+</button>
+
+        <button onclick="decreaseFont()">A-</button>
+
+        <button onclick="speakText()">🔊 Read</button>
+
+        <button onclick="stopSpeech()">⛔ Stop</button>
+
+    </div>
+
+    <!-- Hero -->
+
+    <section class="hero">
+        <h2 id="hero-title">Luxury Care for Your Dog</h2>
+        <p id="hero-text">Safe and loving environment for your beloved pets</p>
+    </section>
+
+    <!-- Services -->
+
+    <section class="services">
+
+        <h2 id="services-title">Our Services</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <img src="/dog-hero.jpg" alt="">
+                <h3 id="service1-title">Hero Dog Care</h3>
+                <p id="service1-text">Personalized care for your dog's needs</p>
+            </div>
+
+            <div class="service-card">
+                <img src="/dog-daycare.jpg" alt="">
+                <h3 id="service2-title">Daycare</h3>
+                <p id="service2-text">Fun and safe playtime with friends</p>
+            </div>
+
+            <div class="service-card">
+                <img src="/dog-grooming.jpg" alt="">
+                <h3 id="service3-title">Grooming</h3>
+                <p id="service3-text">Professional grooming to keep your dog healthy</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Video -->
+
+    <section class="video-section">
+
+        <h2 id="video-title">Our Dog Hotel</h2>
+
+        <div class="video-container">
+            <video controls>
+<source src="videos/dog-hotel.mp4" type="video/mp4">
+</video>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p id="footer-text">© 2025 Loving Homes</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let fontSize = 16;
+
+        function increaseFont() {
+            fontSize += 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function decreaseFont() {
+            fontSize -= 2;
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+        function speakText() {
+
+            const speech = new SpeechSynthesisUtterance(document.body.innerText);
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+        function stopSpeech() {
+
+            window.speechSynthesis.cancel();
+
+        }
+    </script>
+    <script>
+        let currentLang = "en";
+
+        function toggleLanguage() {
+
+            if (currentLang === "en") {
+                currentLang = "ar";
+                document.documentElement.dir = "rtl";
+            } else {
+                currentLang = "en";
+                document.documentElement.dir = "ltr";
+            }
+
+            translatePage();
+
+        }
+
+        function translatePage() {
+
+            const translations = {
+
+                en: {
+
+                    "nav-home": "Home",
+                    "nav-about": "About",
+                    "nav-packages": "Packages",
+                    "nav-facilities": "Facilities",
+                    "nav-contact": "Contact",
+
+                    "hero-title": "Luxury Care for Your Dog",
+                    "hero-text": "Safe and loving environment for your beloved pets",
+
+                    "services-title": "Our Services",
+
+                    "service1-title": "Hero Dog Care",
+                    "service1-text": "Personalized care for your dog's needs",
+
+                    "service2-title": "Daycare",
+                    "service2-text": "Fun and safe playtime with friends",
+
+                    "service3-title": "Grooming",
+                    "service3-text": "Professional grooming to keep your dog healthy",
+
+                    "video-title": "Our Dog Hotel",
+
+                    "footer-text": "© 2025 Loving Homes"
+
+                },
+
+                ar: {
+
+                    "nav-home": "الرئيسية",
+                    "nav-about": "من نحن",
+                    "nav-packages": "الباقات",
+                    "nav-facilities": "المرافق",
+                    "nav-contact": "اتصل بنا",
+
+                    "hero-title": "رعاية فاخرة لكلبك",
+                    "hero-text": "بيئة آمنة ومليئة بالحب لحيوانك الأليف",
+
+                    "services-title": "خدماتنا",
+
+                    "service1-title": "رعاية الكلاب",
+                    "service1-text": "رعاية خاصة تلبي احتياجات كلبك",
+
+                    "service2-title": "الحضانة اليومية",
+                    "service2-text": "وقت لعب ممتع وآمن مع أصدقاء جدد",
+
+                    "service3-title": "العناية والتنظيف",
+                    "service3-text": "خدمات تنظيف احترافية للحفاظ على صحة كلبك",
+
+                    "video-title": "فندق الكلاب لدينا",
+
+                    "footer-text": "جميع الحقوق محفوظة 2025"
+
+                }
+
+            };
+
+            for (const key in translations[currentLang]) {
+
+                const element = document.getElementById(key);
+
+                if (element) {
+                    element.textContent = translations[currentLang][key];
+                }
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
